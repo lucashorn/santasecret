@@ -1,0 +1,19 @@
+# segredos e dados reais (nomes/telefones, sessão do WhatsApp)
+.env
+data/
+# dependências / cache
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+.DS_Store
+# ferramentas locais de IA
+.claude/
+.agent/
+.agents/
+_bmad/
+# dumps do WhatsApp Web (podem conter dados pessoais)
+openspec/changes/amigo-secreto-whatsapp/wpp.html
+openspec/changes/amigo-secreto-whatsapp/menu.html

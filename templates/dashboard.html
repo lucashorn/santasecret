@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amigo Secreto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1121 11.5z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 01-15.5 6.2L3 16M3 12A9 9 0 0118.5 5.8L21 8M21 3v5h-5M3 21v-5h5"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6M10 11v6M14 11v6"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+      <symbol id="i-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0112 20C5 20 1 12 1 12a18.5 18.5 0 015.1-5.9M9.9 4.2A9.1 9.1 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.2 3.2M1 1l22 22M14.1 14.1a3 3 0 11-4.2-4.2"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></symbol>
+    </svg>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="logo"><svg><use href="#i-gift"/></svg></span>
+          <div><h1>Amigo Secreto</h1><p>Sorteie e envie tudo pelo WhatsApp</p></div>
+        </div>
+
+        <nav class="stepper" id="stepper">
+          <div class="step" data-step="1"><i>1</i>Participantes</div><span class="step-line"></span>
+          <div class="step" data-step="2"><i>2</i>Sorteio</div><span class="step-line"></span>
+          <div class="step" data-step="3"><i>3</i>WhatsApp</div><span class="step-line"></span>
+          <div class="step" data-step="4"><i>4</i>Envio</div>
+        </nav>
+
+        <div class="hdr-progress" id="hdr-progress" hidden>
+          <svg><use href="#i-send"/></svg>
+          <span id="hdr-text">0 de 0 enviadas</span>
+          <div class="bar"><div class="bar-fill" id="hdr-fill"></div></div>
+          <span id="hdr-percent">0%</span>
+        </div>
+
+        <button type="button" class="logout-btn" id="btn-report"><svg class="ico"><use href="#i-file"/></svg><span class="lbl">Boletim</span></button>
+        <button type="button" class="logout-btn" id="btn-history"><svg class="ico"><use href="#i-clock"/></svg><span class="lbl">Histórico</span></button>
+        <button type="button" class="logout-btn danger-outline" id="btn-reset"><svg class="ico"><use href="#i-trash"/></svg><span class="lbl">Resetar</span></button>
+        <a href="{{ url_for('logout') }}" class="logout"><svg class="ico"><use href="#i-logout"/></svg><span class="lbl">Sair</span></a>
+      </div>
+    </header>
+
+    <div class="page">
+      {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+
+      <div class="grid">
+        <!-- 1. Participantes -->
+        <section class="card people-card">
+          <h2>1. Participantes <span class="count">{{ participants|length }}</span></h2>
+          <form method="post" action="{{ url_for('save_participant') }}" class="form" id="participant-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <input class="field" type="text" name="name" placeholder="Nome" required />
+            <div class="phone-row">
+              <select name="country" id="country" aria-label="País">
+                {% for code, flag, label, _ in countries %}<option value="{{ code }}">{{ flag }} +{{ code }}</option>{% endfor %}
+              </select>
+              <input class="field" type="tel" id="phone" name="phone" placeholder="(11) 99999-9999" required />
+            </div>
+            <button type="submit" class="btn-dark"><svg class="ico"><use href="#i-plus"/></svg><span class="lbl">Adicionar</span></button>
+          </form>
+
+          <ul class="people">
+            {% for p in participants %}
+              <li class="person" data-id="{{ p.id }}">
+                <span class="avatar">{{ p.name[:1]|upper }}</span>
+                <div class="person-info">
+                  <div class="person-name" title="{{ p.name }}">{{ p.name }}</div>
+                  <div class="person-meta">
+                    <span class="person-phone">{{ p.phone|flag }} {{ p.phone|phone_fmt }}</span>
+                    <span class="chip" hidden></span>
+                  </div>
+                </div>
+                <button type="button" class="icon-btn resend" data-id="{{ p.id }}" title="Reenviar mensagem" aria-label="Reenviar mensagem" hidden><svg class="ico"><use href="#i-refresh"/></svg></button>
+                <button type="button" class="icon-btn retry-del" data-id="{{ p.id }}" title="Tentar apagar a mensagem de novo (não reenvia)" aria-label="Tentar apagar de novo" hidden><svg class="ico"><use href="#i-trash"/></svg></button>
+                <form method="post" action="{{ url_for('remove_participant') }}" class="remove-form" data-name="{{ p.name }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <input type="hidden" name="id" value="{{ p.id }}" />
+                  <button type="submit" class="icon-btn" title="Remover" aria-label="Remover"><svg class="ico"><use href="#i-trash"/></svg></button>
+                </form>
+              </li>
+            {% else %}
+              <li class="muted" style="padding: 8px 2px">Nenhum participante cadastrado.</li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <div class="right">
+        <!-- 2-4. Ações -->
+        <section class="card actions-card">
+          <div class="row">
+            <span class="row-icon ic-rose"><svg><use href="#i-shuffle"/></svg></span>
+            <div class="row-text">
+              <div class="row-title">2. Sortear</div>
+              <div class="row-sub" id="draw-sub">Mínimo de 3 participantes. O resultado fica em segredo.</div>
+            </div>
+            <form method="post" action="{{ url_for('draw_participants') }}" id="draw-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <input type="hidden" name="confirm" value="0" id="draw-confirm" />
+              <input type="hidden" name="name" value="" id="draw-name" />
+              <button type="submit" class="btn" id="btn-draw" {% if participants|length < 3 %}disabled{% endif %}><svg class="ico"><use href="#i-shuffle"/></svg><span class="lbl">Realizar sorteio</span></button>
+            </form>
+          </div>
+
+          <div class="row">
+            <span class="row-icon ic-green"><svg><use href="#i-wa"/></svg></span>
+            <div class="row-text">
+              <div class="row-title">3. Conectar WhatsApp</div>
+              <div class="row-sub" id="auth-sub">Escaneie o QR code com o seu celular.</div>
+            </div>
+            <button type="button" class="btn" id="btn-connect" disabled><svg class="ico"><use href="#i-phone"/></svg><span class="lbl">Autenticar</span></button>
+          </div>
+
+          <div class="row">
+            <span class="row-icon ic-amber"><svg><use href="#i-send"/></svg></span>
+            <div class="row-text">
+              <div class="row-title">4. Enviar mensagens</div>
+              <div class="row-sub" id="send-sub">Disponível após conectar ao WhatsApp.</div>
+            </div>
+            <button type="button" class="btn btn-danger" id="btn-cancel" hidden><svg class="ico"><use href="#i-stop"/></svg><span class="lbl">Cancelar</span></button>
+            <button type="button" class="btn" id="btn-start" disabled><svg class="ico"><use href="#i-send"/></svg><span class="lbl">Iniciar envio</span></button>
+          </div>
+          <p class="status-line" id="status-line"></p>
+        </section>
+
+      <!-- Navegador do WhatsApp -->
+      <section class="browser collapsed" id="browser">
+        <div class="browser-bar">
+          <span class="url"><svg><use href="#i-wa"/></svg>web.whatsapp.com</span>
+          <span class="spacer"></span>
+          <span class="conn"><span class="dot" id="conn-dot"></span><span id="conn-text">Desconectado</span></span>
+          <a id="novnc-link" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-link"/></svg><span class="lbl">Nova aba</span></a>
+          <button type="button" id="btn-expand"><svg class="ico"><use href="#i-expand"/></svg><span class="lbl">Expandir</span></button>
+          <button type="button" id="btn-collapse"><svg class="ico"><use href="#i-eye"/></svg><span class="lbl">Mostrar</span></button>
+        </div>
+        <div class="placeholder" id="placeholder">
+          <div>
+            <div class="ph-icon">💬</div>
+            <strong>WhatsApp Web</strong>
+            <span id="ph-text">Faça o sorteio e clique em "Autenticar" para exibir o QR code.</span>
+          </div>
+        </div>
+        <iframe id="vnc-frame" title="Navegador do WhatsApp (somente visualização)" hidden></iframe>
+      </section>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="modal" id="history-modal" hidden>
+      <div class="modal-card">
+        <div class="modal-head"><strong>Histórico de envios</strong><button type="button" class="icon-btn" id="history-close" aria-label="Fechar">×</button></div>
+        {% if log %}
+          <ul class="log-list">
+            {% for item in log %}
+              <li><strong>{{ item.participant }}</strong><span>{{ item.at|br_date }} — {{ item.status }} — {{ item.reason }}</span></li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="muted">Nenhuma tentativa registrada.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='jquery.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='jquery.mask.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='sweetalert2.all.min.js') }}"></script>
+    <script>
+      $(function () {
+        const CSRF = {{ csrf_token()|tojson }};
+        const INITIAL = {{ view|tojson }};
+        const GENERATED_AT = {{ (draw_generated_at|br_date or '')|tojson }};
+        const VNC_URL = location.protocol + '//' + location.hostname + ':{{ novnc_port }}/vnc.html?autoconnect=1&resize=scale&reconnect=1&view_only=1'
+          + {{ ('&password=' ~ (vnc_password|urlencode))|tojson if vnc_password else '""' }};
+        const CHIPS = { pending: 'Pendente', sending: 'Enviando…', sent: 'Enviado', failed: 'Falhou', uncertain: 'Incerto', no_whatsapp: 'Sem WhatsApp' };
+        const RESENDABLE = ['sent', 'uncertain', 'failed', 'no_whatsapp'];
+        function setBtn($b, label, icon) {
+          $b.find('.lbl').text(label);
+          if (icon) $b.find('use').attr('href', '#i-' + icon);
+        }
+        const CONN = { authenticated: 'Conectado', connecting: 'Conectando…', unauthenticated: 'Desconectado' };
+        let generatedAt = GENERATED_AT, wasAuthed = INITIAL.auth.status === 'authenticated', collapsed = true, currentName = INITIAL.draw_name || '', lastView = INITIAL;
+
+        // máscara de telefone só para o Brasil
+        function applyMask() {
+          const $p = $('#phone');
+          $p.unmask();
+          if ($('#country').val() === '55') { $p.mask('(00) 00000-0000').attr('placeholder', '(11) 99999-9999'); }
+          else { $p.attr('placeholder', 'Número com DDD/prefixo local'); }
+        }
+        $('#country').on('change', applyMask); applyMask();
+
+        $('#novnc-link').attr('href', VNC_URL);
+        const Toast = Swal.mixin({
+          confirmButtonColor: '#e11d48', cancelButtonColor: '#78716c', reverseButtons: true,
+          confirmButtonText: 'Confirmar', cancelButtonText: 'Cancelar', focusCancel: true,
+          customClass: { popup: 'swal-brand' }
+        });
+        function ask(title, text, confirmText) {
+          return Toast.fire({ icon: 'question', title: title, text: text, showCancelButton: true, confirmButtonText: confirmText || 'Confirmar' })
+            .then(function (r) { return r.isConfirmed; });
+        }
+
+        // pede o nome do sorteio (e confirmação, se for refazer)
+        function askDrawName(opts) {
+          return Toast.fire({
+            icon: opts.icon || 'question', title: opts.title, text: opts.text || '',
+            input: 'text', inputValue: opts.value || '', inputPlaceholder: 'Ex.: Natal da Família 2026',
+            inputAttributes: { maxlength: 60, autocomplete: 'off' }, inputLabel: 'Nome do sorteio',
+            showCancelButton: true, confirmButtonText: opts.confirm, focusCancel: false,
+            inputValidator: function (v) { if (!(v || '').trim()) return 'Informe o nome do sorteio.'; }
+          }).then(function (r) { return r.isConfirmed ? r.value.trim() : null; });
+        }
+        $('#draw-form').on('submit', function (e) {
+          e.preventDefault();
+          const form = this, redo = !!generatedAt;
+          askDrawName({
+            title: redo ? 'Refazer o sorteio' : 'Realizar sorteio',
+            text: redo ? 'O resultado atual e o status de envio serão perdidos.' : 'O nome será exibido na tela e enviado junto na mensagem.',
+            value: redo ? currentName : '', confirm: redo ? 'Refazer' : 'Sortear', icon: redo ? 'warning' : 'question'
+          }).then(function (name) {
+            if (name === null) return;
+            $('#draw-name').val(name);
+            if (redo) $('#draw-confirm').val('1');
+            form.submit();
+          });
+        });
+        $('#draw-sub').on('click', '#btn-rename', function () {
+          askDrawName({
+            title: 'Renomear sorteio', value: currentName, confirm: 'Salvar', icon: 'info',
+            text: lastView && lastView.progress.sent > 0 ? 'Mensagens já enviadas continuam com o nome anterior.' : ''
+          }).then(function (name) {
+            if (name !== null) post('{{ url_for("draw_rename") }}', { name: name }).done(render);
+          });
+        });
+        $('.remove-form').on('submit', function (e) {
+          e.preventDefault();
+          const form = this;
+          ask('Remover ' + $(form).data('name') + '?', 'O sorteio será invalidado.', 'Remover').then(function (ok) { if (ok) form.submit(); });
+        });
+
+        function post(url, data) {
+          return $.ajax({ url: url, method: 'POST', data: data || {}, headers: { 'X-CSRF-Token': CSRF } })
+            .fail(function (xhr) { Toast.fire({ icon: 'error', title: 'Não foi possível concluir', text: (xhr.responseJSON && xhr.responseJSON.message) || 'Erro inesperado.', confirmButtonText: 'OK' }); });
+        }
+
+        function render(v) {
+          const pr = v.progress, authOk = v.auth.status === 'authenticated';
+          lastView = v; currentName = v.draw_name || '';
+          if (authOk && !wasAuthed && !collapsed && v.kind !== 'dispatch') setTimeout(function () { setCollapsed(true); }, 3000);
+          wasAuthed = authOk;
+          const dispatching = v.running && v.kind === 'dispatch';
+          if (v.drawn && !generatedAt) generatedAt = 'ok';
+          if (!v.drawn) generatedAt = '';
+
+          // stepper / progresso no topo
+          const done = [v.participants >= 3, v.drawn, authOk, pr.total > 0 && pr.sent === pr.total];
+          let active = done.indexOf(false); if (active < 0) active = 3;
+          $('#stepper .step').each(function (i) {
+            $(this).toggleClass('done', done[i]).toggleClass('active', i === active && !done[i]);
+            $(this).find('i').text(done[i] ? '✓' : (i + 1));
+          });
+          const showProgress = dispatching || pr.finished > 0;
+          $('#stepper').prop('hidden', showProgress);
+          $('#hdr-progress').prop('hidden', !showProgress);
+          $('#hdr-text').text(pr.sent + ' de ' + pr.total + ' enviadas');
+          $('#hdr-percent').text(pr.percent + '%');
+          $('#hdr-fill').css('width', pr.percent + '%').toggleClass('running', dispatching);
+
+          // ações
+          $('#btn-draw').prop('disabled', v.participants < 3 || v.running)
+            ;
+          setBtn($('#btn-draw'), v.drawn ? 'Refazer sorteio' : 'Realizar sorteio', v.drawn ? 'refresh' : 'shuffle'); $('#btn-draw').toggleClass('btn-outline', v.drawn);
+          const $sub = $('#draw-sub').empty();
+          if (v.drawn) {
+            $sub.append($('<strong>').text('“' + (v.draw_name || 'sem nome') + '”'),
+              document.createTextNode(' · realizado em ' + GENERATED_AT + '. Os pares ficam em segredo. '),
+              $('<button type="button" class="link-btn" id="btn-rename"><svg class="ico"><use href="#i-edit"/></svg><span class="lbl">Renomear</span></button>'));
+          } else { $sub.text('Mínimo de 3 participantes. O resultado fica em segredo.'); }
+          $('#btn-connect').prop('disabled', !v.drawn || v.running).toggleClass('btn-outline', authOk);
+          setBtn($('#btn-connect'), authOk ? 'Reautenticar' : 'Autenticar', authOk ? 'refresh' : 'phone');
+          $('#auth-sub').text(authOk ? '✓ WhatsApp autenticado' : (v.auth.status === 'connecting' ? v.auth.message : 'Escaneie o QR code com o seu celular.')).toggleClass('ok', authOk);
+          $('#btn-start').prop('disabled', v.running || !v.drawn || !authOk);
+          $('#btn-cancel').prop('hidden', !dispatching);
+          $('#btn-start').prop('hidden', dispatching);
+          $('#send-sub').text(authOk ? (dispatching ? 'Enviando com intervalos aleatórios de 40 s a 4 min.' : 'Pronto para enviar. A mensagem é apagada do seu WhatsApp logo após o envio.') : 'Disponível após conectar ao WhatsApp.');
+          $('#status-line').text(v.kind === 'connect' ? v.auth.message : (v.message || ''));
+
+          // status por participante
+          v.rows.forEach(function (r) {
+            const $li = $('.person[data-id="' + r.id + '"]');
+            const $chip = $li.find('.chip');
+            const show = v.drawn && CHIPS[r.status];
+            let label = show ? CHIPS[r.status] : '', cls = r.status;
+            if (r.status === 'sent' && r.deleted === true) label = 'Enviado · apagada';
+            if (r.status === 'sent' && r.kept) label = 'Enviado · mantida';
+            if (r.status === 'sent' && r.deleted === false) { label = 'Enviado · NÃO apagada'; cls = 'failed'; }
+            $chip.prop('hidden', !show).text(label).attr('class', 'chip chip-' + cls).attr('title', (r.reason || '') + (r.delete_reason ? ' — ' + r.delete_reason : ''));
+            $li.find('.retry-del').prop('hidden', v.running || !(r.status === 'sent' && r.deleted === false));
+            $li.find('.resend').prop('hidden', v.running || RESENDABLE.indexOf(r.status) < 0);
+          });
+
+          // painel do navegador
+          $('#conn-dot').attr('class', 'dot ' + v.auth.status);
+          $('#conn-text').text(CONN[v.auth.status]);
+          const showFrame = v.running;
+          if (showFrame && !$('#vnc-frame').attr('src')) $('#vnc-frame').attr('src', VNC_URL);
+          $('#vnc-frame').prop('hidden', !showFrame);
+          $('#placeholder').prop('hidden', showFrame);
+          $('#ph-text').text(!v.drawn ? 'Faça o sorteio e clique em "Autenticar" para exibir o QR code.'
+            : (authOk ? 'WhatsApp conectado. Clique em "Iniciar envio" para enviar as mensagens.' : 'Clique em "Autenticar" para exibir o QR code.'));
+        }
+
+        $('#btn-connect').on('click', function () {
+          post('{{ url_for("dispatch_connect") }}').done(function (v) { render(v); setCollapsed(false); });  // mostra o QR Code
+        });
+        $('#btn-start').on('click', function () {
+          post('{{ url_for("dispatch_start") }}').done(function (v) { render(v); setCollapsed(true); });  // recolhe o navegador
+        });
+        $('#btn-cancel').on('click', function () { post('{{ url_for("dispatch_cancel") }}').done(render); });
+        $('.people').on('click', '.resend', function () {
+          const id = $(this).data('id');
+          ask('Reenviar a mensagem?', 'A pessoa pode receber a mensagem em duplicidade.', 'Reenviar').then(function (ok) {
+            if (ok) post('{{ url_for("dispatch_resend") }}', { id: id }).done(render);
+          });
+        });
+
+        $('.people').on('click', '.retry-del', function () {
+          const id = $(this).data('id');
+          ask('Tentar apagar de novo?', 'Só apaga a mensagem já enviada ("Apagar para mim"). Nada é reenviado.', 'Apagar').then(function (ok) {
+            if (ok) post('{{ url_for("dispatch_retry_delete") }}', { id: id }).done(render);
+          });
+        });
+
+        // expandir / esconder o navegador
+        function setExpanded(on) { $('#browser').toggleClass('expanded', on); setBtn($('#btn-expand'), on ? 'Reduzir (Esc)' : 'Expandir', on ? 'shrink' : 'expand'); }
+        $('#btn-expand').on('click', function () { setExpanded(!$('#browser').hasClass('expanded')); });
+        $(document).on('keydown', function (e) { if (e.key === 'Escape') setExpanded(false); });
+        function setCollapsed(on) {
+          collapsed = on; $('#browser').toggleClass('collapsed', on); if (on) setExpanded(false);
+          setBtn($('#btn-collapse'), on ? 'Mostrar' : 'Esconder', on ? 'eye' : 'eye-off');
+        }
+        $('#btn-collapse').on('click', function () { setCollapsed(!collapsed); });
+
+        $('#btn-report').on('click', function () {
+          Toast.fire({
+            icon: 'info', title: 'Boletim de urna',
+            html: 'Relatório de todas as ações (sorteio, autenticação e cada envio, com data e hora). Os números saem <b>anonimizados</b> e o boletim <b>não revela quem tirou quem</b>.',
+            showCancelButton: true, showDenyButton: true, reverseButtons: false, focusCancel: false,
+            confirmButtonText: 'Baixar PDF', denyButtonText: 'Baixar .txt', denyButtonColor: '#1c1917',
+            cancelButtonText: 'Fechar',
+            footer: '<a href="#" id="csv-link" style="color:#e11d48;font-weight:600">Baixar planilha (.csv)</a>',
+            didOpen: function () {
+              $('#csv-link').on('click', function (e) { e.preventDefault(); Swal.close(); location.href = '{{ url_for("download_report") }}?format=csv'; });
+            }
+          }).then(function (r) {
+            if (r.isConfirmed) location.href = '{{ url_for("download_report") }}?format=pdf';
+            else if (r.isDenied) location.href = '{{ url_for("download_report") }}';
+          });
+        });
+        $('#btn-reset').on('click', function () {
+          Toast.fire({
+            icon: 'warning', title: 'Resetar todas as informações?',
+            html: 'Serão apagados <b>participantes, sorteio, status de envio, histórico e boletim</b>. Esta ação não pode ser desfeita.<br><br>'
+              + '<a href="{{ url_for("download_report") }}?format=pdf" style="color:#e11d48;font-weight:600">Baixar o boletim (PDF) antes</a>',
+            input: 'text', inputLabel: 'Digite RESETAR para confirmar', inputAttributes: { autocomplete: 'off' },
+            footer: '<label style="cursor:pointer"><input type="checkbox" id="wipe-session"> Também desconectar o WhatsApp (apagar a sessão)</label>',
+            showCancelButton: true, confirmButtonText: 'Resetar tudo', focusCancel: false,
+            inputValidator: function (v) { if ((v || '').trim().toUpperCase() !== 'RESETAR') return 'Digite RESETAR para confirmar.'; },
+            preConfirm: function () { return $('#wipe-session').is(':checked') ? '1' : '0'; }
+          }).then(function (r) {
+            if (!r.isConfirmed) return;
+            post('{{ url_for("reset_everything") }}', { wipe_session: r.value }).done(function () {
+              Toast.fire({ icon: 'success', title: 'Tudo resetado', timer: 1200, showConfirmButton: false }).then(function () { location.reload(); });
+            });
+          });
+        });
+        $('#btn-history').on('click', function () { $('#history-modal').prop('hidden', false); });
+        $('#history-close').on('click', function () { $('#history-modal').prop('hidden', true); });
+        $('#history-modal').on('click', function (e) { if (e.target === this) $(this).prop('hidden', true); });
+        $(document).on('keydown', function (e) { if (e.key === 'Escape') $('#history-modal').prop('hidden', true); });
+
+        function refresh() { $.getJSON('{{ url_for("dispatch_status") }}').done(render); }
+        render(INITIAL);
+        setInterval(refresh, 3000);
+      });
+    </script>
+  </body>
+</html>

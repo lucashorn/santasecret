@@ -1,0 +1,9 @@
+Olá, *{{NOME_PESSOA}}*! 🎅🎄
+
+O sorteio do Amigo Secreto *{{NOME_SORTEIO}}* foi realizado e o seu amigo secreto é:
+
+🎁 *{{NOME_SORTEADO}}* 🎁
+
+Prepare-se para a troca de presentes! 😉
+
+`⚙️ Esta é uma mensagem automática, enviada pelo sistema de Amigo Secreto. Não responda a esta mensagem, pois as respostas não serão monitoradas e ela será apagada automaticamente para o remetente.`
